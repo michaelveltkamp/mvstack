@@ -1,0 +1,4 @@
+interface:
+  display_name: "Write Good Code"
+  short_description: "Write clear, maintainable code and verify its behavior"
+  default_prompt: "Use $write-good-code to implement the requested change and verify its behavior with focused tests."

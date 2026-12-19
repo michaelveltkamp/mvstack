@@ -26,6 +26,28 @@ To apply the changes, ask for a refactor.
 
 > Use $review-readability to refactor the invoice client. Preserve its public API and run the existing tests.
 
+### [Demonstrate skill](skills/demonstrate-skill/SKILL.md)
+
+Turn two agents’ solutions to the same task into a looping GIF. Follow each edit in place, watch extracted code move into its new function, then compare both versions side by side.
+
+> Use $demonstrate-skill to show how $write-good-code handles a small TypeScript refactor. Give two agents the same task and make a GIF for the README.
+
+## Write good code in action
+
+Each example uses two independent Terra agents. **Before** shows the solution without the skill. **After** shows the solution with `write-good-code`. The animations use excerpts from their code, with line breaks adjusted for the screen.
+
+### Restocking products
+
+How many units are available after reservations? Watch the two copies of that calculation move into `availableStock`. The filter then reads `.filter(needsRestock)`.
+
+![Two copies of the stock calculation merge into availableStock, then the filter condition moves into needsRestock.](docs/demos/restock.gif)
+
+### Handling returns across two files
+
+Damaged orders get 90 days for a free return. Other eligible orders get 30 days and pay a fee. Follow the deadline calculation in `order.ts`, then see how `returns.ts` makes the reason for a fee waiver explicit.
+
+![The return window gets a name in milliseconds in order.ts. In returns.ts, waiveFee uses order.damaged directly instead of inferring damage from a zero fee.](docs/demos/returns.gif)
+
 ## How they work together
 
 Install `no-comments` alongside `write-good-code`. Every `write-good-code` invocation applies it automatically within the task's scope, including during review-only requests. You can also run `no-comments` on its own.

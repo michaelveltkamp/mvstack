@@ -1,0 +1,80 @@
+{
+  "file": "restock.ts",
+  "skill": "write-good-code",
+  "compare": ["p.stock", "availableStock"],
+  "before": [
+    "export function restock(products: Product[]) {",
+    "  return products",
+    "    .filter(p =>",
+    "      p.active && p.stock - p.reserved < p.target",
+    "    )",
+    "    .map(p => ({",
+    "      sku: p.sku,",
+    "      quantity: p.target - (p.stock - p.reserved)",
+    "    }))",
+    "}"
+  ],
+  "steps": [
+    {
+      "label": "Rename p to product",
+      "highlight": "p",
+      "focus": "product",
+      "code": [
+        "export function restock(products: Product[]) {",
+        "  return products",
+        "    .filter(product =>",
+        "      product.active && product.stock - product.reserved < product.target",
+        "    )",
+        "    .map(product => ({",
+        "      sku: product.sku,",
+        "      quantity: product.target - (product.stock - product.reserved)",
+        "    }))",
+        "}"
+      ]
+    },
+    {
+      "label": "Extract availableStock",
+      "lift": "product.stock - product.reserved",
+      "focus": "availableStock",
+      "code": [
+        "function availableStock(product: Product) {",
+        "  return product.stock - product.reserved",
+        "}",
+        "",
+        "export function restock(products: Product[]) {",
+        "  return products",
+        "    .filter(product =>",
+        "      product.active && availableStock(product) < product.target",
+        "    )",
+        "    .map(product => ({",
+        "      sku: product.sku,",
+        "      quantity: product.target - availableStock(product)",
+        "    }))",
+        "}"
+      ]
+    },
+    {
+      "label": "Extract needsRestock",
+      "lift": "product.active && availableStock(product) < product.target",
+      "focus": "needsRestock",
+      "code": [
+        "function availableStock(product: Product) {",
+        "  return product.stock - product.reserved",
+        "}",
+        "",
+        "function needsRestock(product: Product) {",
+        "  return product.active && availableStock(product) < product.target",
+        "}",
+        "",
+        "export function restock(products: Product[]) {",
+        "  return products",
+        "    .filter(needsRestock)",
+        "    .map(product => ({",
+        "      sku: product.sku,",
+        "      quantity: product.target - availableStock(product)",
+        "    }))",
+        "}"
+      ]
+    }
+  ]
+}

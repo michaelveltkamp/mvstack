@@ -1,0 +1,4 @@
+interface:
+  display_name: "Demonstrate Skill"
+  short_description: "Animate how an agent skill changes real code"
+  default_prompt: "Use $demonstrate-skill to show how $write-good-code improves a small TypeScript function in a before-and-after GIF."

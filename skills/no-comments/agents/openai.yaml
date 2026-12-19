@@ -1,0 +1,4 @@
+interface:
+  display_name: "No Comments"
+  short_description: "Remove comments by making the code explain itself"
+  default_prompt: "Use $no-comments to clean up the current diff, preserve behavior, and explain why any external constraints still need a comment."

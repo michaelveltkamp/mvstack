@@ -7,7 +7,9 @@ description: Use when implementing features, fixing bugs, refactoring, writing t
 
 Make it easy for the next engineer to find the rule, change it in one place, and prove the change works. Scale the work to the risk. A label change rarely needs a design discussion.
 
-For review-only requests, leave files unchanged. Report concrete risks in order of impact, with the location, triggering scenario, consequence, and smallest useful fix or test. For a dedicated readability review, use `review-readability` in review-only mode when available. Stop after the review.
+On every invocation, load and apply [`no-comments`](../no-comments/SKILL.md) before writing or reviewing code. Use the sibling file or invoke `$no-comments` by name. Pass the same task scope and mode. Limit cleanup to the code this task changes. If neither source is available, tell the user the skill is missing.
+
+For review-only requests, run `no-comments` in review-only mode and leave files unchanged. Report concrete risks in order of impact, with the location, triggering scenario, consequence, and smallest useful fix or test. For a dedicated readability review, use `review-readability` in review-only mode when available. Stop after the review.
 
 ## Understand the change
 
@@ -59,32 +61,6 @@ For a sequence of operations, name compound business predicates, meaningful tran
 
 If deleting a user and deleting a project share keyboard handling, focus management, and layout, reuse the dialog. Let each caller supply the copy and confirmation action. Keep project-specific permission checks and user-specific account cleanup with their respective features. If the shared dialog needs `isProject` to decide which API to call, move that decision back to the caller.
 
-## Make the code explain itself
-
-Default to no explanatory comments. When you feel the need to write one, pause and ask what the reader would struggle to infer. Fix that part of the code first.
-
-- If the comment translates an expression, name the value, unit, or decision. If it narrates steps, simplify the control flow or extract a cohesive operation. Avoid wrappers that merely repeat the next line.
-- If it warns that something must always be true, enforce the rule with a type, validation, or a guard at the boundary. Add a regression test for the failure the warning describes.
-- If it justifies a workaround or suppresses a lint or type error, trace the underlying problem. Fix the cause within scope. When removing a suppression, rerun the affected check with the rule enabled.
-- In code you change, remove redundant narration, section banners, and commented-out code. Leave unrelated files alone.
-
-For example, make the retry policy readable at the call site.
-
-```ts
-// Allow another attempt after 30 seconds
-if (now - last >= 30000) retry()
-```
-
-```ts
-const retryDelayMs = 30_000
-const elapsedMs = nowMs - lastAttemptAtMs
-if (elapsedMs >= retryDelayMs) retry()
-```
-
-Test the boundary at 29,999 ms and 30,000 ms. A comment alone cannot catch an accidental change from `>=` to `>`.
-
-Preserve license notices, required tool directives, and public API contracts. Keep a brief rationale only for a verified external constraint the code cannot express, such as a vendor bug. Cite the relevant issue or specification when available. If an existing warning is unclear, investigate before deleting it. Flag unresolved risks instead of guessing.
-
 ## Make mistakes hard to express
 
 - Keep one source of truth. Derive values when possible. In React, compute a filtered list during render instead of synchronizing a second copy with an effect.
@@ -111,4 +87,4 @@ For a small, obvious edit, read the diff yourself. For substantial changes, run 
    > Use $review-readability to refactor only the assigned changes. Preserve behavior and public contracts. Leave unrelated edits intact. Run the focused checks and report what changed, any concerns, and anything unverified.
 
 2. If delegation is unavailable, perform the pass yourself using the same review skill. If the skill is unavailable, use this fallback locally or give it to the reviewer. Read the call sites with comments hidden, name decisions hidden in callbacks, simplify nested branches, separate validation from business rules, and inline helpers that add no meaning.
-3. Inspect the result. Keep only changes that improve clarity within scope. Check error paths, timing, ordering, and public contracts. Rerun affected checks after edits. Report what changed, what passed, and any uncertainty. Distinguish an independent review from a self-review.
+3. Inspect the result. Apply `no-comments` to the final diff within scope, including any reviewer edits. Keep only changes that improve clarity within scope. Check error paths, timing, ordering, and public contracts. Rerun affected checks after edits. Report what changed, what passed, and any uncertainty. Distinguish an independent review from a self-review.

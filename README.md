@@ -8,9 +8,13 @@ My personal stack of AI skills.
 
 Build a feature, fix a bug, or refactor existing code. Find where the business rule belongs, make it readable at the call site, and test the behavior a caller sees.
 
-**If the code needs a comment to explain what it does, rewrite the code first.** Give the decision a name, simplify the logic, or turn the warning into a rule the code enforces.
-
 > Use $write-good-code to fix the search results. If I type a second query before the first one finishes, the older response sometimes replaces the newer results. Add a regression test.
+
+### [No comments](skills/no-comments/SKILL.md)
+
+Clean up an existing project or just the current diff. Delete narration, give hidden decisions a name, and turn warnings into rules the code enforces. Keep an explanation only when a verified external constraint, such as a browser bug, forces a choice the code cannot explain.
+
+> Use $no-comments to clean up the entire src/ directory. Preserve behavior and show me why each remaining explanation is necessary.
 
 ### [Review readability](skills/review-readability/SKILL.md)
 
@@ -24,6 +28,8 @@ To apply the changes, ask for a refactor.
 
 ## How they work together
 
+Install `no-comments` alongside `write-good-code`. Every `write-good-code` invocation applies it automatically within the task's scope, including during review-only requests. You can also run `no-comments` on its own.
+
 For substantial changes, `write-good-code` runs the first checks and asks a fresh agent to use `review-readability` when the host supports and permits delegation. The implementing agent checks the final diff and reruns affected tests. Small edits get a quick self-review.
 
-With both skills available, one implementation prompt is enough. If the agent cannot delegate, it performs the review itself. If only `write-good-code` is installed, it includes a short review checklist.
+If the agent cannot delegate, it performs the review itself. If `review-readability` is unavailable, `write-good-code` includes a short review checklist.

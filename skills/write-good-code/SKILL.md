@@ -16,10 +16,40 @@ Make it easy for the next engineer to find the rule, change it in one place, and
 ## Choose the simplest design that works
 
 - Name functions for what they do and values for what they represent. Include units where mistakes are plausible, such as `timeoutMs` or `priceInCents`.
-- Keep related logic together. Use direct control flow and early returns when they make the normal path easier to follow. Extract a function when its name explains a meaningful decision or isolates a side effect.
 - Ask whether two pieces of code must change together. Share a business rule when the answer is yes. Keep independent rules separate even if their implementations happen to match today.
 - Add a dependency, abstraction, or configuration option only when you can name a current requirement it solves better than the existing tools. Avoid designing for hypothetical callers.
 - Keep the diff focused. Preserve existing public contracts unless the task changes them. Update affected callers and documentation when a contract changes. Leave unrelated cleanup alone.
+
+### Name the business decision
+
+Read the call site first. Prefer a positive question like `qualifiesForFreeShipping(cart)` when the caller needs to know eligibility. Asking the reader to infer eligibility from `getShippingFee(cart) === 0` hides the rule behind its consequence.
+
+Keep each function at one level of detail. Give a calculation its own name when it introduces useful vocabulary. Prefer an explicit early return when it makes a branch easier to follow. Keep a simple expression inline when extracting it would only add another jump.
+
+```ts
+type Cart = { subtotalCents: number, discountCents: number }
+
+const FREE_SHIPPING_THRESHOLD_CENTS = 5_000
+const SHIPPING_FEE_CENTS = 499
+
+function getDiscountedSubtotal(cart: Cart) {
+  return cart.subtotalCents - cart.discountCents
+}
+
+function qualifiesForFreeShipping(cart: Cart) {
+  return getDiscountedSubtotal(cart) >= FREE_SHIPPING_THRESHOLD_CENTS
+}
+
+function getShippingFee(cart: Cart) {
+  if (qualifiesForFreeShipping(cart)) {
+    return 0
+  }
+
+  return SHIPPING_FEE_CENTS
+}
+```
+
+Use the same eligibility check for the cart banner and checkout. Test both outcomes when a discount brings the subtotal to exactly €50 and to one cent below it.
 
 ### Sharing a confirmation dialog
 
@@ -66,7 +96,7 @@ Preserve license notices, required tool directives, and public API contracts. Ke
 1. Exercise the public behavior through the smallest useful test. Cover the requested outcome and the most consequential boundary or failure. For a bug, confirm the regression test fails for the original reason and passes after the fix when feasible.
 2. Assert what a caller can observe. For a 20% discount on 10,000 cents, assert a total of 8,000 cents. Checking whether a helper ran would miss a rounding or arithmetic error. Verify a side effect directly when it is the contract, such as sending exactly one receipt.
 3. Run focused tests first, then the relevant repository checks for the affected scope. If automated coverage is unavailable, exercise a concrete example and record the result. Never weaken a test to hide a failure.
-4. Read the changed code with comments hidden. Can you tell what each decision means and when it applies? Rewrite unclear logic, then check the remaining comments in the diff against the exceptions above.
+4. Read the changed code with comments hidden. Can you understand the decision at the call site before opening its implementation? Rewrite unclear logic, then check the remaining comments in the diff against the exceptions above.
 5. Read the final diff from a caller's perspective. Can a valid input now fail? Can an error appear as success? Would changing the rule require editing several places? Remove accidental changes and fix problems introduced by the patch.
 6. Report the behavior changed, checks actually run, and any remaining uncertainty. Distinguish observed results from assumptions.
 

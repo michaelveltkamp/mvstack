@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review Readability"
+  short_description: "Find hidden decisions and simplify code safely"
+  default_prompt: "Use $review-readability to review the current diff and suggest clearer code without editing files."

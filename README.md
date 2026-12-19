@@ -6,10 +6,24 @@ My personal stack of AI skills.
 
 ### [Write good code](skills/write-good-code/SKILL.md)
 
-Use this skill when building a feature, fixing a bug, refactoring, or reviewing a change. It helps an agent decide where a rule belongs, when to share code, and how to test the result.
+Build a feature, fix a bug, or refactor existing code. Find where the business rule belongs, make it readable at the call site, and test the behavior a caller sees.
 
 **If the code needs a comment to explain what it does, rewrite the code first.** Give the decision a name, simplify the logic, or turn the warning into a rule the code enforces.
 
-Example prompt for an agent with the skill installed
-
 > Use $write-good-code to fix the search results. If I type a second query before the first one finishes, the older response sometimes replaces the newer results. Add a regression test.
+
+### [Review readability](skills/review-readability/SKILL.md)
+
+Read a change from the next maintainer's perspective. Find hidden business decisions, tangled conditions, and helpers that make the code harder to follow. By default, the reviewer suggests specific rewrites and leaves files untouched.
+
+> Use $review-readability to review the invoice client. Show me the smallest change that would make the sorting rules easier to understand.
+
+To apply the changes, ask for a refactor.
+
+> Use $review-readability to refactor the invoice client. Preserve its public API and run the existing tests.
+
+## How they work together
+
+For substantial changes, `write-good-code` runs the first checks and asks a fresh agent to use `review-readability` when the host supports and permits delegation. The implementing agent checks the final diff and reruns affected tests. Small edits get a quick self-review.
+
+With both skills available, one implementation prompt is enough. If the agent cannot delegate, it performs the review itself. If only `write-good-code` is installed, it includes a short review checklist.

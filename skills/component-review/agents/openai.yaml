@@ -1,0 +1,4 @@
+interface:
+  display_name: "Component Review"
+  short_description: "Review component APIs, composition and interactions"
+  default_prompt: "Use $component-review to review the confirmation dialog and its callers for invalid props, keyboard behavior and focus management."

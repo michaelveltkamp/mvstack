@@ -1,0 +1,77 @@
+{
+  "skill": "frontend-audit",
+  "file": "cart-review.jsx",
+  "compare": [
+    "Memoize Summary",
+    "Replay profiler"
+  ],
+  "before": [
+    "const audit = {",
+    "  findings: [",
+    "    'Effect duplicates derived count and renders',",
+    "    'Div lacks button semantics and keyboard support',",
+    "    'Empty cart can submit',",
+    "    'Summary rerenders with unchanged items'",
+    "  ],",
+    "  proposal: () => <>",
+    "    <Summary items={items} />",
+    "    <button type=\"button\" disabled={!items.length}",
+    "      onClick={() => submit(items)}>",
+    "      Buy {items.length}",
+    "    </button>",
+    "  </>,",
+    "  checks: ['Memoize Summary outside Cart',",
+    "    'Test empty, click, keyboard and form behavior']",
+    "}"
+  ],
+  "steps": [
+    {
+      "label": "Connect the stale count to the extra render",
+      "highlight": "derived count",
+      "focus": "stale count, extra render",
+      "code": [
+        "const audit = {",
+        "  findings: [",
+        "    'Cart div lacks keyboard and button semantics.',",
+        "    'Empty carts can be submitted.',",
+        "    'Effect mirrors count: stale count, extra render.',",
+        "    'Trace: Summary renders twice per insertion.',",
+        "  ],",
+        "  proposal: () => (<>",
+        "    <Summary items={items} />",
+        "    <button type=\"button\" disabled={!items.length}",
+        "      onClick={() => submit(items)}>",
+        "      Buy {items.length}",
+        "    </button>",
+        "  </>),",
+        "  checks: ['Memoize Summary outside Cart',",
+        "    'Test empty, click, keyboard and form behavior']",
+        "}"
+      ]
+    },
+    {
+      "label": "Check keyboard input and replay the trace",
+      "highlight": "Memoize Summary",
+      "focus": "Replay profiler",
+      "code": [
+        "const audit = {",
+        "  findings: [",
+        "    'Cart div lacks keyboard and button semantics.',",
+        "    'Empty carts can be submitted.',",
+        "    'Effect mirrors count: stale count, extra render.',",
+        "    'Trace: Summary renders twice per insertion.',",
+        "  ],",
+        "  proposal: () => (<>",
+        "    <Summary items={items} />",
+        "    <button type=\"button\" disabled={!items.length}",
+        "      onClick={() => submit(items)}>",
+        "      Buy {items.length}",
+        "    </button>",
+        "  </>),",
+        "  checks: ['Test click, Enter, Space and empty cart.',",
+        "    'Replay profiler; compare commits and output.'],",
+        "}"
+      ]
+    }
+  ]
+}

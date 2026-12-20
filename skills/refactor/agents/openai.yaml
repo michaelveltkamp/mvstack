@@ -1,0 +1,4 @@
+interface:
+  display_name: "Refactor"
+  short_description: "Restructure code and verify behavior stays the same"
+  default_prompt: "Use $refactor to refactor the pickup rules so both callers agree at the deadline. Check both APIs before and after the change."

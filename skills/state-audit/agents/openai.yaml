@@ -1,0 +1,4 @@
+interface:
+  display_name: "State Audit"
+  short_description: "Trace stale state, lost drafts and conflicting writes"
+  default_prompt: "Use $state-audit to audit the note editor. Check what happens when the same record refreshes and when the user switches records."

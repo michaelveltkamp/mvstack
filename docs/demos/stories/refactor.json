@@ -1,0 +1,54 @@
+{
+  "skill": "refactor",
+  "file": "pickup.js",
+  "compare": [
+    "!order.cancelled",
+    "isWithinPickupWindow"
+  ],
+  "before": [
+    "export function canCollect(order, now) {",
+    "  return Boolean(!order.cancelled &&",
+    "    order.ready && now <= order.holdUntil)",
+    "}"
+  ],
+  "steps": [
+    {
+      "label": "Check cancellation first",
+      "highlight": "!order.cancelled",
+      "focus": "if (order.cancelled)",
+      "code": [
+        "export function canCollect(order, now) {",
+        "  if (order.cancelled) {",
+        "    return false",
+        "  }",
+        "  if (order.ready && now <= order.holdUntil) {",
+        "    return true",
+        "  }",
+        "",
+        "  return false",
+        "}"
+      ]
+    },
+    {
+      "label": "Extract the pickup window",
+      "lift": "order.ready && now <= order.holdUntil",
+      "focus": "isWithinPickupWindow",
+      "code": [
+        "function isWithinPickupWindow(order, now) {",
+        "  return order.ready && now <= order.holdUntil",
+        "}",
+        "",
+        "export function canCollect(order, now) {",
+        "  if (order.cancelled) {",
+        "    return false",
+        "  }",
+        "  if (isWithinPickupWindow(order, now)) {",
+        "    return true",
+        "  }",
+        "",
+        "  return false",
+        "}"
+      ]
+    }
+  ]
+}

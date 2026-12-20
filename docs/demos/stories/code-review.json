@@ -1,0 +1,68 @@
+{
+  "skill": "code-review",
+  "file": "latest.test.js",
+  "compare": [
+    "events[1]",
+    "latest(events).id"
+  ],
+  "before": [
+    "test('latest preserves insertion order',",
+    "  () => {",
+    "    const events = [",
+    "      { at: 1, id: 'a' },",
+    "      { at: 3, id: 'b' },",
+    "      { at: 2, id: 'c' }",
+    "    ];",
+    "",
+    "    assert.equal(latest(events), events[1]);",
+    "    assert.deepEqual(",
+    "      events.map(event => event.id),",
+    "      ['a', 'b', 'c']",
+    "    );",
+    "  });"
+  ],
+  "steps": [
+    {
+      "label": "Use two events in insertion order",
+      "highlight": "id: 'a'",
+      "focus": "id: 'old'",
+      "code": [
+        "test('latest preserves insertion order',",
+        "  () => {",
+        "    const events = [",
+        "      { id: 'old', at: 1 },",
+        "      { id: 'new', at: 2 }",
+        "    ];",
+        "",
+        "    assert.equal(latest(events), events[1]);",
+        "    assert.deepStrictEqual(",
+        "      events.map(event => event.id),",
+        "      ['old', 'new']",
+        "    );",
+        "  });"
+      ]
+    },
+    {
+      "label": "Check the ID before checking the order",
+      "highlight": "events[1]",
+      "focus": "latest(events).id",
+      "code": [
+        "test('latest preserves insertion order',",
+        "  () => {",
+        "    const events = [",
+        "      { id: 'old', at: 1 },",
+        "      { id: 'new', at: 2 }",
+        "    ];",
+        "",
+        "    assert.strictEqual(",
+        "      latest(events).id, 'new'",
+        "    );",
+        "    assert.deepStrictEqual(",
+        "      events.map(event => event.id),",
+        "      ['old', 'new']",
+        "    );",
+        "  });"
+      ]
+    }
+  ]
+}

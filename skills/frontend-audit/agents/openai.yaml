@@ -1,0 +1,4 @@
+interface:
+  display_name: "Frontend Audit"
+  short_description: "Combine component, state and React performance reviews"
+  default_prompt: "Use $frontend-audit to audit the checkout flow. Combine component, state and React performance findings into one prioritized report without editing files."

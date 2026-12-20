@@ -25,7 +25,7 @@ For example, a warehouse may ship an exact fit but only advertise an item as ple
 - Start with one reversible edit. Name a decision, separate a calculation from its side effects, or move a shared policy to its owner. Read the callers again after each move.
 - When a predicate is repeated, give it one domain name and let each caller keep its own outcome. Keep short-circuit checks ahead of expensive or unsafe work. Preserve rounding order and tie-breakers. Avoid replacing a sequence of awaited operations with concurrent work.
 - Make the smallest interface the current callers need. Remove a redundant layer when it only forwards arguments. Avoid a new dependency, option or generic framework without a concrete use.
-- Follow local conventions. Use braces for branches in brace-based languages. Leave a blank line after a group of const declarations before the next statement and before a final return that follows other statements. A lone return needs no leading blank line. Keep required directives and external constraints intact.
+- Apply the [write-good-code formatting rules](../write-good-code/SKILL.md#format-declarations-branches-and-final-returns) to changed code. Use braces for branches in brace-based languages. Leave exactly one blank line after a `const` group before the next statement, between independent `if` blocks in the same scope, and before a final `return` that follows other statements. Keep `else if` and `else` attached. A lone `return` needs no leading blank line. Keep required directives and external constraints intact.
 - Rerun the affected checks as you go. If a move changes the contract, undo only that move and reassess. Never update expected values just to make the refactor pass.
 
 ## Prove equivalence

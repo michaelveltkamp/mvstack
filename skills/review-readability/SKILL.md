@@ -51,9 +51,19 @@ function toOutstandingInvoice(invoice: Invoice) {
 
 function compareOutstandingInvoices(a: OutstandingInvoice, b: OutstandingInvoice) {
   const difference = b.outstandingCents - a.outstandingCents
-  if (difference !== 0) return difference
-  if (a.id < b.id) return -1
-  if (a.id > b.id) return 1
+
+  if (difference !== 0) {
+    return difference
+  }
+
+  if (a.id < b.id) {
+    return -1
+  }
+
+  if (a.id > b.id) {
+    return 1
+  }
+
   return 0
 }
 ```

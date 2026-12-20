@@ -24,6 +24,11 @@ For review-only requests, run `no-comments` in review-only mode and leave files 
 - Add a dependency, abstraction, or configuration option only when you can name a current requirement it solves better than the existing tools. Avoid designing for hypothetical callers.
 - Keep the diff focused. Preserve existing public contracts unless the task changes them. Update affected callers and documentation when a contract changes. Leave unrelated cleanup alone.
 
+### Format branches and final returns
+
+- In languages that use braces for blocks, wrap every `if`, `else if`, and `else` body in braces. Put the body on its own line, even for a single statement or an early return.
+- Leave exactly one blank line before a final `return` that follows other statements in the function body. Skip the blank line when `return` is the only statement in a function or guard clause.
+
 ### Name the business decision
 
 Read the call site first. Prefer a positive question like `qualifiesForFreeShipping(cart)` when the caller needs to know eligibility. Asking the reader to infer eligibility from `getShippingFee(cart) === 0` hides the rule behind its consequence.
@@ -84,7 +89,7 @@ For a small, obvious edit, read the diff yourself. For substantial changes, run 
 
 1. If delegation is available and permitted, give a fresh reviewer the task, the exact diff or owned files, relevant constraints, and test commands. Point it to `review-readability` by name or the sibling file `../review-readability/SKILL.md`. Wait for it before editing the same code. For implementation tasks, adapt this handoff to the assigned scope.
 
-   > Use $review-readability to refactor only the assigned changes. Preserve behavior and public contracts. Leave unrelated edits intact. Run the focused checks and report what changed, any concerns, and anything unverified.
+   > Use $review-readability to refactor only the assigned changes. Preserve behavior and public contracts. Check branch braces and spacing before final returns. Leave unrelated edits intact. Run the focused checks and report what changed, any concerns, and anything unverified.
 
 2. If delegation is unavailable, perform the pass yourself using the same review skill. If the skill is unavailable, use this fallback locally or give it to the reviewer. Read the call sites with comments hidden, name decisions hidden in callbacks, simplify nested branches, separate validation from business rules, and inline helpers that add no meaning.
-3. Inspect the result. Apply `no-comments` to the final diff within scope, including any reviewer edits. Keep only changes that improve clarity within scope. Check error paths, timing, ordering, and public contracts. Rerun affected checks after edits. Report what changed, what passed, and any uncertainty. Distinguish an independent review from a self-review.
+3. Inspect the result. Apply `no-comments` to the final diff within scope, including any reviewer edits. Check braces and spacing before final returns in the changed code. Keep only changes that improve clarity within scope. Check error paths, timing, ordering, and public contracts. Rerun affected checks after edits. Report what changed, what passed, and any uncertainty. Distinguish an independent review from a self-review.

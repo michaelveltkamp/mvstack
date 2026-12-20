@@ -44,13 +44,18 @@ For example, make the retry policy readable at the call site.
 
 ```ts
 // Allow another attempt after 30 seconds
-if (now - last >= 30000) retry()
+if (now - last >= 30000) {
+  retry()
+}
 ```
 
 ```ts
 const retryDelayMs = 30_000
 const elapsedMs = nowMs - lastAttemptAtMs
-if (elapsedMs >= retryDelayMs) retry()
+
+if (elapsedMs >= retryDelayMs) {
+  retry()
+}
 ```
 
 Test the boundary at 29,999 ms and 30,000 ms. A comment alone cannot catch an accidental change from `>=` to `>`.

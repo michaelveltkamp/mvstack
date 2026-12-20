@@ -5,7 +5,7 @@ My personal stack of AI skills.
 | Section | Skills |
 | --- | --- |
 | [Engineering](#engineering) | [Write good code](#write-good-code) · [Refactor](#refactor) · [Code review](#code-review) · [Review readability](#review-readability) · [No comments](#no-comments) |
-| [Frontend](#frontend) | [Frontend audit](#frontend-audit) · [Component review](#component-review) · [State audit](#state-audit) · [React performance](#react-performance) |
+| [Frontend](#frontend) | [Frontend design](#frontend-design) · [Frontend audit](#frontend-audit) · [Component review](#component-review) · [State audit](#state-audit) · [React performance](#react-performance) |
 | [Tooling](#tooling) | [Demonstrate skill](#demonstrate-skill) |
 
 Each GIF compares two independent Terra agents given the same task. **Before** shows the answer without the skill. **After** shows the answer with it. The animations use the agents’ code or proposed changes, excerpted and reflowed for the screen. Intermediate frames explain the differences.
@@ -75,6 +75,14 @@ For substantial changes, `write-good-code` runs the first checks and asks a fres
 If the agent cannot delegate, it performs the review itself. If `review-readability` is unavailable, `write-good-code` includes a short review checklist.
 
 ## Frontend
+
+### [Frontend design](skills/frontend-design/SKILL.md)
+
+Build or redesign a screen around the decision someone needs to make. Use sentence case, solid fills and a single accent at most. Keep meaningful status and chart colors. The [pattern checklist](skills/frontend-design/references/patterns.md) pairs common AI design habits with concrete alternatives.
+
+> Use $frontend-design to redesign our cinema schedule. Help people find a film that finishes before their last train. Keep the existing booking flow.
+
+For a visual review without edits, ask for a critique. The bundled [browser check](skills/frontend-design/scripts/inspect.js) flags uppercase text and gradients and lists colors for review.
 
 ### [Frontend audit](skills/frontend-audit/SKILL.md)
 

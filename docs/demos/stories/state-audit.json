@@ -1,0 +1,72 @@
+{
+  "skill": "state-audit",
+  "file": "note.jsx",
+  "compare": [
+    "drafts.has",
+    "key={item.id}"
+  ],
+  "before": [
+    "function Note({ item, save }) {",
+    "  const [drafts, setDrafts] = useState(() => new Map())",
+    "  const text = drafts.has(item.id)",
+    "    ? drafts.get(item.id) : item.note",
+    "  useEffect(() => {",
+    "    setDrafts(d => {",
+    "      if (!d.has(item.id) || d.get(item.id) !== item.note) return d",
+    "      const next = new Map(d); next.delete(item.id); return next",
+    "    })",
+    "  }, [item.id, item.note, drafts])",
+    "",
+    "  return <Editor value={text}",
+    "    onChange={value => setDrafts(d => new Map(d).set(item.id, value))}",
+    "    onSave={() => save(item.id, text)} />",
+    "}"
+  ],
+  "steps": [
+    {
+      "label": "Reset the editor when the record changes",
+      "highlight": "drafts.has(item.id)",
+      "focus": "key={item.id}",
+      "code": [
+        "function Note({ item, save }) {",
+        "  return <NoteDraft key={item.id}",
+        "    item={item} save={save} />",
+        "}",
+        "",
+        "function NoteDraft({ item, save }) {",
+        "  const [drafts, setDrafts] = useState(() => new Map())",
+        "  const text = drafts.has(item.id)",
+        "    ? drafts.get(item.id) : item.note",
+        "  useEffect(() => {",
+        "    setDrafts(d => {",
+        "      if (!d.has(item.id) || d.get(item.id) !== item.note) return d",
+        "      const next = new Map(d); next.delete(item.id); return next",
+        "    })",
+        "  }, [item.id, item.note, drafts])",
+        "",
+        "  return <Editor value={text}",
+        "    onChange={value => setDrafts(d => new Map(d).set(item.id, value))}",
+        "    onSave={() => save(item.id, text)} />",
+        "}"
+      ]
+    },
+    {
+      "label": "Keep only the open draft",
+      "highlight": "new Map()",
+      "focus": "useState(() => item.note)",
+      "code": [
+        "function Note({ item, save }) {",
+        "  return <NoteDraft key={item.id}",
+        "    item={item} save={save} />",
+        "}",
+        "",
+        "function NoteDraft({ item, save }) {",
+        "  const [text, setText] = useState(() => item.note)",
+        "",
+        "  return <Editor value={text} onChange={setText}",
+        "    onSave={() => save(item.id, text)} />",
+        "}"
+      ]
+    }
+  ]
+}

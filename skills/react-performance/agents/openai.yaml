@@ -1,0 +1,4 @@
+interface:
+  display_name: "React Performance"
+  short_description: "Trace expensive React updates to their source"
+  default_prompt: "Use $react-performance to investigate slow typing on the sales screen. Trace which components update and explain how to verify the proposed fix."

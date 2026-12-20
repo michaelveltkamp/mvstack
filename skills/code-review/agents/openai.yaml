@@ -1,0 +1,4 @@
+interface:
+  display_name: "Code Review"
+  short_description: "Trace regressions and propose focused checks"
+  default_prompt: "Use $code-review to review the current diff for regressions. Rank findings by impact and show a focused regression check."

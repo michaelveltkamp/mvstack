@@ -1,0 +1,53 @@
+{
+  "skill": "component-review",
+  "file": "confirm.tsx",
+  "compare": [
+    "onClick",
+    "type=\"button\""
+  ],
+  "before": [
+    "type Props = {",
+    "  action: string; onConfirm: () => void",
+    "}",
+    "",
+    "function Confirm(",
+    "  { action, onConfirm }: Props",
+    ") {",
+    "  return <button",
+    "    onClick={onConfirm}>{action}</button>",
+    "}",
+    "",
+    "function Project({ archive }: {",
+    "  archive: () => void",
+    "}) {",
+    "  return <Confirm action=\"archive\"",
+    "    onConfirm={archive} />",
+    "}"
+  ],
+  "steps": [
+    {
+      "label": "Prevent a surrounding form from submitting",
+      "highlight": "onClick={onConfirm}",
+      "focus": "type=\"button\"",
+      "code": [
+        "type Props = {",
+        "  action: string; onConfirm: () => void",
+        "}",
+        "",
+        "function Confirm(",
+        "  { action, onConfirm }: Props",
+        ") {",
+        "  return <button type=\"button\"",
+        "    onClick={onConfirm}>{action}</button>",
+        "}",
+        "",
+        "function Project({ archive }: {",
+        "  archive: () => void",
+        "}) {",
+        "  return <Confirm action=\"archive\"",
+        "    onConfirm={archive} />",
+        "}"
+      ]
+    }
+  ]
+}

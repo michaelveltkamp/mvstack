@@ -1,0 +1,71 @@
+{
+  "skill": "react-performance",
+  "file": "sales.jsx",
+  "compare": [
+    "MemoChart",
+    "NoteEditor"
+  ],
+  "before": [
+    "const MemoChart = React.memo(Chart)",
+    "",
+    "function Sales({ data, send }) {",
+    "  const [note, setNote] = useState('')",
+    "",
+    "  return (",
+    "    <main>",
+    "      <MemoChart data={data} />",
+    "      <Input value={note} onChange={setNote}",
+    "        onSend={() => send(note)} />",
+    "    </main>",
+    "  )",
+    "}"
+  ],
+  "steps": [
+    {
+      "label": "Move typing state into the editor",
+      "lift": "const [note, setNote] = useState('')",
+      "focus": "NoteEditor",
+      "code": [
+        "const MemoChart = React.memo(Chart)",
+        "",
+        "function NoteEditor({ send }) {",
+        "  const [note, setNote] = useState('')",
+        "",
+        "  return <Input value={note} onChange={setNote}",
+        "    onSend={() => send(note)} />",
+        "}",
+        "",
+        "function Sales({ data, send }) {",
+        "  return (",
+        "    <main>",
+        "      <MemoChart data={data} />",
+        "      <NoteEditor send={send} />",
+        "    </main>",
+        "  )",
+        "}"
+      ]
+    },
+    {
+      "label": "Remove the redundant memo wrapper",
+      "highlight": "MemoChart",
+      "focus": "Chart",
+      "code": [
+        "function NoteEditor({ send }) {",
+        "  const [note, setNote] = useState('')",
+        "",
+        "  return <Input value={note} onChange={setNote}",
+        "    onSend={() => send(note)} />",
+        "}",
+        "",
+        "function Sales({ data, send }) {",
+        "  return (",
+        "    <main>",
+        "      <Chart data={data} />",
+        "      <NoteEditor send={send} />",
+        "    </main>",
+        "  )",
+        "}"
+      ]
+    }
+  ]
+}

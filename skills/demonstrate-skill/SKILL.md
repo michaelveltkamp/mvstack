@@ -16,7 +16,7 @@ Start on real code. Help the viewer follow a decision from the original expressi
 
 ## Plan the motion
 
-Copy [restock.json](assets/restock.json) for one file or [returns.json](assets/returns.json) for multiple files into a working directory. Keep the originals intact.
+Copy [restock.json](assets/restock.json) for one file or [autocomplete.json](assets/autocomplete.json) for multiple files into a working directory. Keep the originals intact.
 
 - Set `skill` to the target name. Give each scene a `file` with its language extension, a `before` array of source lines and a short list of `steps`. Aim for 17 lines of 70 columns per view.
 - Give every step a short imperative `label` and the complete `code` array after that edit. Show one action at a time. Intermediate states explain the change between the two independent outputs.
@@ -32,7 +32,7 @@ Use Python 3.10+ with Pillow and Pygments. Install the dependencies in a virtual
 ```sh
 python3 -m pip install "Pillow>=10" "Pygments>=2.15"
 python3 scripts/render.py assets/restock.json restock.gif
-python3 scripts/render.py assets/returns.json returns.gif
+python3 scripts/render.py assets/autocomplete.json autocomplete.gif
 ```
 
 Run the script relative to this skill directory and substitute the working storyboard and output paths. The renderer reads the source as text and never runs the example.

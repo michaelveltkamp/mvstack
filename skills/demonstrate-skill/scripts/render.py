@@ -226,8 +226,6 @@ def compare(scene, lexer, names, skill):
     for size in range(24, 16, -1):
         columns = int(650 / font(size).getlength("0"))
         pages = [wrap(lines, columns) for lines in versions]
-        if size < 20:
-            pages = [[line for line in page if line.strip()] for page in pages]
         if all(len(rows)*round(size*1.5) <= 654 and max(map(len, rows)) <= columns
                for rows in pages):
             break

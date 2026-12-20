@@ -38,15 +38,15 @@ Each example uses two independent Terra agents. **Before** shows the solution wi
 
 ### Restocking products
 
-How many units are available after reservations? Watch the two copies of that calculation move into `availableStock`. The filter then reads `.filter(needsRestock)`.
+Incoming units count toward the restock target, but customers can’t buy them yet. A blank line separates the braced guard from the final `return`. Watch two copies of the same calculation move into `stockTowardTarget`, which now drives both the filter and the order quantity.
 
-![Two copies of the stock calculation merge into availableStock, then the filter condition moves into needsRestock.](docs/demos/restock.gif)
+![The restocking function separates the inactive-product guard from the final return and extracts the shared stock calculation into stockTowardTarget.](docs/demos/restock.gif)
 
-### Handling returns across two files
+### Keeping autocomplete results in sync
 
-Damaged orders get 90 days for a free return. Other eligible orders get 30 days and pay a fee. Follow the deadline calculation in `order.ts`, then see how `returns.ts` makes the reason for a fee waiver explicit.
+Type “ber” and then “berlin”. What happens if the first response arrives last? Both versions keep the latest results on screen. Watch how an early return in `api.ts` handles an unexpected response and how `latestRequest` makes the display rule easier to spot in `search.ts`.
 
-![The return window gets a name in milliseconds in order.ts. In returns.ts, waiveFee uses order.damaged directly instead of inferring damage from a zero fee.](docs/demos/returns.gif)
+![The API client returns early for a non-array response. The search handler names the latest request and wraps the display call in a braced condition.](docs/demos/autocomplete.gif)
 
 ## How they work together
 

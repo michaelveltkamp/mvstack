@@ -1,0 +1,4 @@
+interface:
+  display_name: "Frontend Design"
+  short_description: "Design distinctive web interfaces and remove AI clichés"
+  default_prompt: "Use $frontend-design to redesign our booking page so visitors can compare available times and reserve a seat on mobile."
